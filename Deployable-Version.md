@@ -1,6 +1,6 @@
 ## /deployable-version
 Deployable Version is apollo's unit for deployment.  
-When creating a deployment, one should supply a json in this format:
+When creating a deployable version, one should supply a json in this format:
 ```
 {
   "git_commit_sha": "..",
