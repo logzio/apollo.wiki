@@ -1,0 +1,1 @@
+Some highlight of the code structure and decisions, for easier contribution.
