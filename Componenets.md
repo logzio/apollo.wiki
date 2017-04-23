@@ -1,1 +1,0 @@
-This section will define each apollo component
