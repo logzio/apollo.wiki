@@ -1,5 +1,3 @@
-# Apollo - A simple, lightweight, continuous delivery solution on top of kubernetes
-
 ## What is Apollo?
 In apollo, you can deploy a combination of a kubernetes deployment and service into any kubernetes cluster (or namespace), in a matter of a few seconds.  
 Once you define your deployment YAML once, there is no further action required that involve kubernetes knowledge, nor kubectl.  
