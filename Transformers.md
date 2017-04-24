@@ -1,5 +1,5 @@
 Apollo is using fabric-8 POJOs model of the entire kubernetes API to make programmatically changes on Deployment and Service YAMLs.  
-There are currently 5 transformers, and it's really easy to add more based on your needs.  
+There are currently 5 transformers (classes that take deployment or service, change them and return the modified version), and it's really easy to add more based on your needs.  
   
 ## Deployment transformers
 ### DeploymentEnvironmentVariableTransformer
