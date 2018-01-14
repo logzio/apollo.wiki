@@ -1,6 +1,9 @@
-Apollo uses a configuration file to get all of its resources.
-The file is in hocon format and should reside in the resources section when compiling. (Future: should be moved out of course)
-Configuration name should be "application.conf"
+Apollo require a hocon format configuration file to get all of its resources, if one not supply it will exit with an error.
+
+The configuration file can be loaded from:
+* A file system path using `APOLLO_CONFIG_FILEPATH` environment variable. 
+* Or the configuration can be loaded as a consul key using `APOLLO_CONSUL_URL` and `APOLLO_CONSUL_KEY` environment variables.
+* If using both options, the consul configuration will be merged and override the filesystem file configuration.
 
 Configuration example:
 ```hocon
