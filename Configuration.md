@@ -1,4 +1,4 @@
-Apollo require a hocon format configuration file to get all of its resources, if one not supply it will exit with an error.
+Apollo require a hocon format configuration file to get all of its resources. If one does not supply it, apollo will exit with an error.
 
 The configuration file can be loaded from:
 * A file system path using `APOLLO_CONFIG_FILEPATH` environment variable. 
@@ -23,7 +23,7 @@ apollo {
   }
 
   kubernetes {
-    monitoringFrequencySeconds = 5  # Once every how many seconds should the kubernetes monitoring thread check what's up with the deployments
+    monitoringFrequencySeconds = 5  # How frequent should the apollo's kubernetes monitoring thread check the deployment statuses
   }
 
   scm {
