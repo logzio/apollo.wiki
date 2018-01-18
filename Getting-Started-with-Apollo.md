@@ -9,7 +9,7 @@ In order to complete this tutorial you will need:
 ## Setup
 Lets Run an Apollo application, we use docker-compose to keep it simple
 
-```
+```bash
 git clone https://github.com/logzio/apollo.git
 cd apollo/examples
 docker-compose up -d
@@ -23,7 +23,7 @@ Currently defining Apollo Users and its Permissions is supports only via its API
 On start up Apollo comes with a default `apollo@admin` User and a `admin` Password, we will use this User to login.
  
 Lets it to login and save the session `token`:
-```
+```bash
 # login as default admin user
 token=`curl -s -X POST http://localhost:8081/_login \
   -H 'content-type: application/json' \
@@ -34,7 +34,7 @@ token=`curl -s -X POST http://localhost:8081/_login \
 ```
 
 Now lets create our first User and make it _admin_:
-```
+```bash
 # setup new user
 curl -X POST http://localhost:8081/signup?_token=$token \
   -H 'content-type: application/json' \
@@ -59,7 +59,7 @@ curl -X PUT http://localhost:8081/user?_token=$token \
 
 Lets login again with our example User:
 
-```
+```bash
 token=`curl -s -X POST http://localhost:8081/_login \
   -H 'content-type: application/json' \
   -d '{
@@ -72,14 +72,14 @@ token=`curl -s -X POST http://localhost:8081/_login \
 We will assume you have a working k8s cluster with `kubectl` configured.
  
 First we must create an Apollo Kubernetes Service Accout:
-```
+```bash
 kubectl create serviceaccount apollo
 SECRET=`kubectl describe sa apollo | grep "Tokens:" | awk '{print $2}'`
 SECRET_TOKEN=`kubectl describe secret $SECRET | grep "token:" | awk '{print $2}'`
 ```
 
 Now, Lest's define the target Kubernetes Cluster and Namespace as an Apollo Environment:  
-```
+```bash
 # setup new environment
 curl -X POST http://localhost:8081/environment?_token=$token \
   -H 'content-type: application/json' \
@@ -100,7 +100,7 @@ We can eider use the web UI for that (you will have to login with the user you j
 Hit the `Configure Service` tab and apply the following manifests:
 
 _**ngnix-service.yaml**_
-```
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -116,7 +116,7 @@ spec:
 ```
 
 _**ngnix-deployment.yaml**_
-```
+```yaml
 apiVersion: apps/v1beta1
 kind: Deployment
 metadata:
@@ -137,7 +137,7 @@ spec:
 
 Or we can also utilize the API to define Services and Deployments:
 
-```
+```bash
 # setup new service and deployment
 curl -X POST http://localhost:8081/service?_token=$token \
   -H 'content-type: application/json' \
@@ -154,7 +154,7 @@ curl -X POST http://localhost:8081/service?_token=$token \
 Apollo manage permission by defining Roles that Users are assign to, And Deployment Permissions that Roles can deploy on.
 
 Let's create a Role and assign our example User to it:
-```
+```bash
 # setup deployment role
 curl -X POST http://localhost:8081/deployment-group?_token=$token \
   -H 'content-type: application/json' \
@@ -174,20 +174,20 @@ curl -X POST http://localhost:8081/notify-user-to-deployment-group?_token=$token
 Now, Let's create a Deployment Permission.
 Permissions can be used to `ALLOW` or `DENY` deployment of Service on to an Environment.
 We will add Permission to allow deployment of the _ngnix_ Service we just created on the Kubernetes cluster we defined:
-```
+```bash
 # setup deployment permission
 curl -X POST http://localhost:8081/deployment-permission?_token=$token \
   -H 'content-type: application/json' \
   -d '{
 	"name": "All Of Staging",
-	"serviceId": "1",
+	"serviceId": null,
 	"environmentId": "1",
 	"permissionType": "ALLOW"
 }'
 ```
 
 Lastly let's hook the Deployment Role with the Permission we just created:
-```
+```bash
 # add permission to deployment role
 curl -X POST http://localhost:8081/notify-deployment-permission-to-deployment-group?_token=$token \
   -H 'content-type: application/json' \
@@ -200,7 +200,7 @@ curl -X POST http://localhost:8081/notify-deployment-permission-to-deployment-gr
 Now in order to deploy our Service, we will need to notify Apollo with the a new Deployable Version of our Service.
 A Deployable Version is a git commit SHA of our Service GitHub repository.
 We will notify Apollo with a new Deployable Version:
-```
+```bash
 curl -X POST http://localhost:8081/deployable-version?_token=$token \
   -H 'content-type: application/json' \
   -d '{
