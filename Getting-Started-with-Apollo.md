@@ -1,9 +1,10 @@
 # Getting Started with Apollo
 
 ## Prerequisites 
-In order to complete this tutorial you will need a working Kubernetes Cluster
-`kubectl` with context set to your kubernetes cluster
-`curl` and `jq` installed 
+In order to complete this tutorial you will need:
+- A working Kubernetes Cluster
+- `kubectl` with context set to your kubernetes cluster
+- `curl` and `jq` installed 
 
 ## Setup
 Lets Run an Apollo application, we use docker-compose to keep it simple
@@ -142,7 +143,7 @@ curl -X POST http://localhost:8081/service?_token=$token \
   -H 'content-type: application/json' \
   -d '{
 	"name": "my-nginx",
-	"deploymentYaml": "'\''apiVersion: apps/v1beta1\nkind: Deployment\nmetadata: {name: my-nginx}\nspec:\n  replicas: 2\n  template:\n    metadata:\n      labels: {run: my-nginx}\n    spec:\n      containers:\n      - image: nginx\n        name: my-nginx\n        ports:\n        - {containerPort: 80}\n'\''",
+	"deploymentYaml": "'\''apiVersion: apps/v1beta1\nkind: Deployment\nmetadata: {name: my-nginx}\nspec:\n  replicas: 2\n  template:\n    metadata:\n      labels: {run: my-nginx}\n    spec:\n      containers:\n      - image: logzio/sample-apollo-app:latest\n        name: my-nginx\n        ports:\n        - {containerPort: 80}\n'\''",
 	"serviceYaml": "'\''apiVersion: v1\nkind: Service\nmetadata:\n  labels: {run: my-nginx}\n  name: my-nginx\nspec:\n  ports:\n  - {port: 80, protocol: TCP}\n  selector: {run: my-nginx}\n'\''"
 }'
 ```
