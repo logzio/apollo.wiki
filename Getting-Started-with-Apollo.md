@@ -204,9 +204,9 @@ We will notify Apollo with a new Deployable Version:
 curl -X POST http://localhost:8081/deployable-version?_token=$token \
   -H 'content-type: application/json' \
   -d '{
-	"git_commit_sha": "df821c0ce4dbacef9c5c79ccf0d4b1a59d150568",
-	"github_repository_url": "https://github.com/logzio/sample-apollo-app.git",
-	"service_id": "1"
+	"gitCommitSha": "df821c0ce4dbacef9c5c79ccf0d4b1a59d150568",
+	"githubRepositoryUrl": "https://github.com/logzio/sample-apollo-app.git",
+	"serviceId": "1"
 }'
 ```
 
