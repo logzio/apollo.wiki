@@ -144,6 +144,9 @@ spec:
           protocol: TCP
       restartPolicy: Always
 ``` 
+
+[[https://github.com/logzio/sample-apollo-app/blob/master/img/configure_service.png|alt=configure service]]
+
 Or we can also utilize the API to define Services and Deployments:
 
 ```bash
