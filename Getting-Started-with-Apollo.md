@@ -20,7 +20,7 @@ Apollo should run at http://localhost:30001/
 ## Add Apollo User
 Currently defining Apollo Users and its Permissions is supports only via its API on port 8010.
 
-On start up Apollo comes with a default `apollo@admin` User and a `admin` Password, we will use this User to login.
+On start up Apollo comes with a default `apollo@admin` User and a `admin` Password, we will use this User to login. (feel free to delete it when your done)
  
 Lets it to login and save the session `token`:
 ```bash
@@ -71,7 +71,7 @@ token=`curl -s -X POST http://localhost:8081/_login \
 ## Add target Kubernetes Cluster
 We will assume you have a working k8s cluster with `kubectl` configured.
  
-First we must create an Apollo Kubernetes Service Accout:
+First we must create an Apollo Kubernetes Service Accout: (we will use the _default_ namespace throughout this example)
 ```bash
 kubectl create serviceaccount apollo
 SECRET=`kubectl describe sa apollo | grep "Tokens:" | awk '{print $2}'`
@@ -87,54 +87,63 @@ curl -X POST http://localhost:8081/environment?_token=$token \
 	"name": "test",
 	"geoRegion": "us-east-1",
 	"availability": "staging",
-	"kubernetesMaster": "https://example.k8s.cluster.com:443",
+	"kubernetesMaster": "http://example.k8s.cluster.com:8080",
 	"kubernetesNamespace": "staging",
 	"kubernetesToken": "$SECRET_TOKEN",
 	"servicePortCoefficient": 0
 }'
 ```
 
-## Add Service and Deployment 
-Now lets configure our first Service and Deployment.
+## Add Apollo Service
+Now lets configure our first Apollo Service, will define a nginx service that listen on node port 30100. 
 We can eider use the web UI for that (you will have to login with the user you just created) 
-Hit the `Configure Service` tab and apply the following manifests:
+Hit the `Configure Service` tab and apply the following Service and Deployment manifests as an Apollo Service named _sample-apollo-app_:
 
 _**ngnix-service.yaml**_
 ```yaml
 apiVersion: v1
 kind: Service
 metadata:
-  name: my-nginx
   labels:
-    run: my-nginx
-spec:
+    role: sample-apollo-app
+  name: sample-apollo-app-service
+  namespace: default
+spec:  
   ports:
-  - port: 80
+  - nodePort: 30100
+    port: 80
     protocol: TCP
+    targetPort: 80
   selector:
-    run: my-nginx
+    role: sample-apollo-app
+  type: NodePort
 ```
 
 _**ngnix-deployment.yaml**_
 ```yaml
-apiVersion: apps/v1beta1
+apiVersion: extensions/v1beta1
 kind: Deployment
 metadata:
-  name: my-nginx
+  labels:
+    role: sample-apollo-app
+  name: sample-apollo-app
+  namespace: default
 spec:
-  replicas: 2
+  replicas: 1
   template:
     metadata:
       labels:
-        run: my-nginx
+        role: sample-apollo-app
     spec:
       containers:
-      - name: my-nginx
-        image: logzio/sample-apollo-app:latest
+      - image: logzio/sample-apollo-app
+        imagePullPolicy: Always
+        name: sample-apollo-app
         ports:
         - containerPort: 80
+          protocol: TCP
+      restartPolicy: Always
 ``` 
-
 Or we can also utilize the API to define Services and Deployments:
 
 ```bash
@@ -142,9 +151,10 @@ Or we can also utilize the API to define Services and Deployments:
 curl -X POST http://localhost:8081/service?_token=$token \
   -H 'content-type: application/json' \
   -d '{
-	"name": "my-nginx",
-	"deploymentYaml": "'\''apiVersion: apps/v1beta1\nkind: Deployment\nmetadata: {name: my-nginx}\nspec:\n  replicas: 2\n  template:\n    metadata:\n      labels: {run: my-nginx}\n    spec:\n      containers:\n      - image: logzio/sample-apollo-app:latest\n        name: my-nginx\n        ports:\n        - {containerPort: 80}\n'\''",
-	"serviceYaml": "'\''apiVersion: v1\nkind: Service\nmetadata:\n  labels: {run: my-nginx}\n  name: my-nginx\nspec:\n  ports:\n  - {port: 80, protocol: TCP}\n  selector: {run: my-nginx}\n'\''"
+	"name": "sample-apollo-app",
+	"deploymentYaml": "...",
+	"serviceYaml": "...",
+        "isPartOfGroup": "false"
 }'
 ```
  
@@ -180,7 +190,7 @@ curl -X POST http://localhost:8081/deployment-permission?_token=$token \
   -H 'content-type: application/json' \
   -d '{
 	"name": "All Of Staging",
-	"serviceId": null,
+	"serviceId": "1",
 	"environmentId": "1",
 	"permissionType": "ALLOW"
 }'
@@ -205,7 +215,7 @@ curl -X POST http://localhost:8081/deployable-version?_token=$token \
   -H 'content-type: application/json' \
   -d '{
 	"gitCommitSha": "df821c0ce4dbacef9c5c79ccf0d4b1a59d150568",
-	"githubRepositoryUrl": "https://github.com/logzio/sample-apollo-app.git",
+	"githubRepositoryUrl": "https://github.com/logzio/sample-apollo-app",
 	"serviceId": "1"
 }'
 ```
@@ -214,5 +224,5 @@ Now you should be able to successfully deploy your Service.
 
 ## Deploying
 Using the web UI, In the `New Deployment` tab 
-Select the Environment and Service Version you want to deploy
+Select the Environment and Service Version you want to deploy, And should see your service get scheduled. 
 
