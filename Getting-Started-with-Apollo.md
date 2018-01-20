@@ -226,3 +226,10 @@ Now you should be able to successfully deploy your Service.
 Using the web UI, In the `New Deployment` tab 
 Select the Environment and Service Version you want to deploy, And should see your service get scheduled. 
 
+![new_depolyment_1](file:///Users/ofervelich/Downloads/new_depolyment.png)
+
+
+![new_depolyment_1](file:///Users/ofervelich/Downloads/new_depolyment_2.png)
+
+
+![new_depolyment_1](file:///Users/ofervelich/Downloads/new_depolyment_3.png)
