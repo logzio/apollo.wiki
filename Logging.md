@@ -1,4 +1,4 @@
-Apollo comes with logback xml config
+Apollo comes with default logback xml config
 
 ```xml
 <configuration>
