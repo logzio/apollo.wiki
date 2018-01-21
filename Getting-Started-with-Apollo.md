@@ -7,7 +7,7 @@ In order to complete this tutorial you will need:
 - `curl` and `jq` installed 
 
 ## Setup
-Lets Run an Apollo application, we use docker-compose to keep it simple
+Let's Run an Apollo application, we use docker-compose to keep it simple
 
 ```bash
 git clone https://github.com/logzio/apollo.git
@@ -18,11 +18,11 @@ docker-compose up -d
 Apollo should run at http://localhost:30001/ 
 
 ## Add Apollo User
-Currently defining Apollo Users and its Permissions is supports only via its API on port 8010.
+Currently defining Apollo Users and its Permissions is supported only via its API on port 8081.
 
-On start up Apollo comes with a default `apollo@admin` User and a `admin` Password, we will use this User to login. (feel free to delete it when your done)
+On startup, Apollo ships with a default `apollo@admin` User and an `admin` Password, we will use this User to log in. (feel free to delete it when you're done)
  
-Lets it to login and save the session `token`:
+First, let's log in and save the session `token`:
 ```bash
 # login as default admin user
 token=`curl -s -X POST http://localhost:8081/_login \
@@ -33,7 +33,7 @@ token=`curl -s -X POST http://localhost:8081/_login \
 }' | jq .token | xargs`
 ```
 
-Now lets create our first User and make it _admin_:
+Now, let's create our first User and make it _admin_:
 ```bash
 # setup new user
 curl -X POST http://localhost:8081/signup?_token=$token \
@@ -57,7 +57,7 @@ curl -X PUT http://localhost:8081/user?_token=$token \
 }'
 ```
 
-Lets login again with our example User:
+Let's log in again with our example User:
 
 ```bash
 token=`curl -s -X POST http://localhost:8081/_login \
@@ -71,14 +71,14 @@ token=`curl -s -X POST http://localhost:8081/_login \
 ## Add target Kubernetes Cluster
 We will assume you have a working k8s cluster with `kubectl` configured.
  
-First we must create an Apollo Kubernetes Service Accout: (we will use the _default_ namespace throughout this example)
+First, we must create an Apollo Kubernetes Service Account: (we will use the _default_ namespace throughout this example)
 ```bash
 kubectl create serviceaccount apollo
 SECRET=`kubectl describe sa apollo | grep "Tokens:" | awk '{print $2}'`
 SECRET_TOKEN=`kubectl describe secret $SECRET | grep "token:" | awk '{print $2}'`
 ```
 
-Now, Lest's define the target Kubernetes Cluster and Namespace as an Apollo Environment:  
+Now, Let's define the target Kubernetes Cluster and Namespace as an Apollo Environment:  
 ```bash
 # setup new environment
 curl -X POST http://localhost:8081/environment?_token=$token \
@@ -88,15 +88,15 @@ curl -X POST http://localhost:8081/environment?_token=$token \
 	"geoRegion": "us-east-1",
 	"availability": "staging",
 	"kubernetesMaster": "http://example.k8s.cluster.com:8080",
-	"kubernetesNamespace": "staging",
+	"kubernetesNamespace": "default",
 	"kubernetesToken": "$SECRET_TOKEN",
 	"servicePortCoefficient": 0
 }'
 ```
 
 ## Add Apollo Service
-Now lets configure our first Apollo Service, will define a nginx service that listen on node port 30100. 
-We can eider use the web UI for that (you will have to login with the user you just created) 
+Now, let's configure our first Apollo Service. We will define a nginx service that listens on node port 30100. 
+We can either use the API or web UI for that. Let's use the UI - now it's the time to log into Apollo with the user you just created!
 Hit the `Configure Service` tab and apply the following Service and Deployment manifests as an Apollo Service named _sample-apollo-app_:
 
 _**ngnix-service.yaml**_
@@ -127,7 +127,6 @@ metadata:
   labels:
     role: sample-apollo-app
   name: sample-apollo-app
-  namespace: default
 spec:
   replicas: 1
   template:
@@ -147,7 +146,7 @@ spec:
 
 [[https://github.com/logzio/sample-apollo-app/blob/master/img/configure_service.png|alt=configure service]]
 
-Or we can also utilize the API to define Services and Deployments:
+As mentioned, we can also utilize the API to define Services and Deployments:
 
 ```bash
 # setup new service and deployment
@@ -164,7 +163,7 @@ curl -X POST http://localhost:8081/service?_token=$token \
 
 ## Manage Users Permission
 
-Apollo manage permission by defining Roles that Users are assign to, And Deployment Permissions that Roles can deploy on.
+Apollo manages permission by defining Roles that Users are assign to, And Deployment Permissions that Roles can deploy on.
 
 Let's create a Role and assign our example User to it:
 ```bash
@@ -192,14 +191,14 @@ We will add Permission to allow deployment of the _ngnix_ Service we just create
 curl -X POST http://localhost:8081/deployment-permission?_token=$token \
   -H 'content-type: application/json' \
   -d '{
-	"name": "All Of Staging",
+	"name": "Nginx allow",
 	"serviceId": "1",
 	"environmentId": "1",
 	"permissionType": "ALLOW"
 }'
 ```
 
-Lastly let's hook the Deployment Role with the Permission we just created:
+Lastly, let's hook the Deployment Role with the Permission we just created:
 ```bash
 # add permission to deployment role
 curl -X POST http://localhost:8081/notify-deployment-permission-to-deployment-group?_token=$token \
@@ -210,7 +209,7 @@ curl -X POST http://localhost:8081/notify-deployment-permission-to-deployment-gr
 }'
 ```
 
-Now in order to deploy our Service, we will need to notify Apollo with the a new Deployable Version of our Service.
+Now in order to deploy our Service, we will need to notify Apollo with the new Deployable Version of our Service.
 A Deployable Version is a git commit SHA of our Service GitHub repository.
 We will notify Apollo with a new Deployable Version:
 ```bash
