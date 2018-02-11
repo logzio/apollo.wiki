@@ -32,4 +32,4 @@ Apollo comes with default logback xml config
 </configuration>
 ```
 
-You can override it by setting the environment variable `APOLLO_LOGBACK_XML_PATH` and make sure to mount the file under the specified location.
+You can override it by setting the environment variable `APOLLO_LOGBACK_XML_PATH` and making sure to mount the file under the specified location.
