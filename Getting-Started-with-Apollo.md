@@ -1,13 +1,14 @@
 # Getting Started with Apollo
+To help you get started with Apollo, here is a simple tutorial to follow.
 
 ## Prerequisites 
-In order to complete this tutorial you will need:
+To complete this tutorial you will need:
 - A working Kubernetes Cluster
-- `kubectl` with context set to your kubernetes cluster
+- `kubectl` with context set to your Kubernetes cluster
 - `curl` and `jq` installed 
 
 ## Setup
-Let's Run an Apollo application, we use docker-compose to keep it simple
+To run an Apollo application, we will use docker-compose to keep it simple:
 
 ```bash
 git clone https://github.com/logzio/apollo.git
@@ -17,10 +18,10 @@ docker-compose up -d
 
 Apollo should run at http://localhost:30001/ 
 
-## Add Apollo User
-Currently defining Apollo Users and its Permissions is supported only via its API on port 8081.
+## Adding an Apollo user
+Currently, defining Apollo Users and Permissions is supported only via API on port 8081.
 
-On startup, Apollo ships with a default `apollo@admin` User and an `admin` Password, we will use this User to log in. (feel free to delete it when you're done)
+Upon startup, Apollo ships with a default `apollo@admin` User and an `admin` Password. We will use these credentials to log in(feel free to delete it when you're done).
  
 First, let's log in and save the session `token`:
 ```bash
@@ -68,8 +69,8 @@ token=`curl -s -X POST http://localhost:8081/_login \
 }' | jq .token | xargs`
 ```
  
-## Add target Kubernetes Cluster
-We will assume you have a working k8s cluster with `kubectl` configured.
+## Adding a target Kubernetes cluster
+We will assume you have a working Kubernetes cluster with `kubectl` configured.
  
 First, we must create an Apollo Kubernetes Service Account: (we will use the _default_ namespace throughout this example)
 ```bash
@@ -95,7 +96,7 @@ curl -X POST http://localhost:8081/environment?_token=$token \
 ```
 
 ## Add Apollo Service
-Now, let's configure our first Apollo Service. We will define a nginx service that listens on node port 30100. 
+Now, let's configure our first Apollo Service. We will define an nginx service that listens on node port 30100. 
 We can either use the API or web UI for that. Let's use the UI - now it's the time to log into Apollo with the user you just created!
 Hit the `Configure Service` tab and apply the following Service and Deployment manifests as an Apollo Service named _sample-apollo-app_:
 
@@ -163,7 +164,7 @@ curl -X POST http://localhost:8081/service?_token=$token \
 
 ## Manage Users Permission
 
-Apollo manages permission by defining Roles that Users are assign to, And Deployment Permissions that Roles can deploy on.
+Apollo manages permissions by defining Roles that Users are assign to, and Deployment Permissions that Roles can deploy on.
 
 Let's create a Role and assign our example User to it:
 ```bash
@@ -183,9 +184,9 @@ curl -X POST http://localhost:8081/notify-user-to-deployment-group?_token=$token
 }'
 ```
 
-Now, Let's create a Deployment Permission.
+Now, let's create a Deployment Permission.
 Permissions can be used to `ALLOW` or `DENY` deployment of Service on to an Environment.
-We will add Permission to allow deployment of the _ngnix_ Service we just created on the Kubernetes cluster we defined:
+We will add a Permission to allow deployment of the _ngnix_ service we just created on the Kubernetes cluster we defined:
 ```bash
 # setup deployment permission
 curl -X POST http://localhost:8081/deployment-permission?_token=$token \
@@ -209,7 +210,7 @@ curl -X POST http://localhost:8081/notify-deployment-permission-to-deployment-gr
 }'
 ```
 
-Now in order to deploy our Service, we will need to notify Apollo with the new Deployable Version of our Service.
+Now, to deploy our service, we will need to notify Apollo with the new Deployable Version.
 A Deployable Version is a git commit SHA of our Service GitHub repository.
 We will notify Apollo with a new Deployable Version:
 ```bash
@@ -222,11 +223,10 @@ curl -X POST http://localhost:8081/deployable-version?_token=$token \
 }'
 ```
 
-Now you should be able to successfully deploy your Service.
+You should be able to successfully deploy your service.
 
 ## Deploying
-Using the web UI, In the `New Deployment` tab 
-Select the Environment and Service Version you want to deploy, And should see your service get scheduled. 
+Using the web UI, in the `New Deployment` tab, select the Environment and Service Version you want to deploy. You should see your service getting scheduled. 
 
 [[https://github.com/logzio/sample-apollo-app/blob/master/img/new_depolyment_1.png|alt=new depolyment]]
 
