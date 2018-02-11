@@ -162,7 +162,7 @@ curl -X POST http://localhost:8081/service?_token=$token \
 ```
  
 
-## Manage Users Permission
+## Manage User Permissions
 
 Apollo manages permissions by defining Roles that Users are assign to, and Deployment Permissions that Roles can deploy on.
 
