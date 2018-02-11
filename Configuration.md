@@ -1,9 +1,9 @@
-Apollo require a hocon format configuration file to get all of its resources. If one does not supply it, apollo will exit with an error.
+Apollo requires a HOCON-formatted configuration file to retrieve all required resources. If not supplied, Apollo will exit with an error.
 
 The configuration file can be loaded from:
-* A file system path using `APOLLO_CONFIG_FILEPATH` environment variable. 
+* A file system path using the `APOLLO_CONFIG_FILEPATH` environment variable. 
 * Or the configuration can be loaded as a consul key using `APOLLO_CONSUL_URL` and `APOLLO_CONSUL_KEY` environment variables.
-* If using both options, the consul configuration will be merged and override the filesystem file configuration.
+* If you are using both options, the consul configuration will be merged and override the filesystem file configuration.
 
 Configuration example:
 ```hocon
