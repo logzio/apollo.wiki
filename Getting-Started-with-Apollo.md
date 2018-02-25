@@ -108,7 +108,6 @@ metadata:
   labels:
     role: sample-apollo-app
   name: sample-apollo-app-service
-  namespace: default
 spec:  
   ports:
   - nodePort: 30100
@@ -169,18 +168,18 @@ Apollo manages permissions by defining Roles that Users are assign to, and Deplo
 Let's create a Role and assign our example User to it:
 ```bash
 # setup deployment role
-curl -X POST http://localhost:8081/deployment-group?_token=$token \
+curl -X POST http://localhost:8081/deployment-roles?_token=$token \
   -H 'content-type: application/json' \
   -d '{
 	"name": "devs"
 }'
 
 # add user to deployment role
-curl -X POST http://localhost:8081/notify-user-to-deployment-group?_token=$token \
+curl -X POST http://localhost:8081/deployment-roles/add-user?_token=$token \
   -H 'content-type: application/json' \
   -d '{
 	"userEmail": "example@email.com",
-	"deploymentGroupId": "1"
+	"deploymentRoleId": "1"
 }'
 ```
 
@@ -202,10 +201,10 @@ curl -X POST http://localhost:8081/deployment-permission?_token=$token \
 Lastly, let's hook the Deployment Role with the Permission we just created:
 ```bash
 # add permission to deployment role
-curl -X POST http://localhost:8081/notify-deployment-permission-to-deployment-group?_token=$token \
+curl -X POST http://localhost:8081/deployment-roles/add-deployment-permission?_token=$token \
   -H 'content-type: application/json' \
   -d '{
-	"deploymentGroupId": 1,
+	"deploymentRoleId": 1,
 	"deploymentPermissionId": 1
 }'
 ```
