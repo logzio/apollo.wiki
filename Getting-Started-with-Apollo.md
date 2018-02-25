@@ -47,7 +47,7 @@ curl -X POST http://localhost:8081/signup?_token=$token \
 }'
 
 # make it admin
-curl -X PUT http://localhost:8081/user?_token=$token \
+curl -X PUT http://localhost:8081/users?_token=$token \
   -H 'content-type: application/json' \
   -d '{
 	"firstName": "example_firstname",
