@@ -16,7 +16,7 @@ Using Apollo, you can deploy a combination of a Kubernetes deployment and servic
 1) Define a "Service" in Apollo (which consists of a Kubernetes Deployment & Service)
 2) Define an "Environment" in Apollo (which consists of a combination of a Kubernetes cluster and namespace)
 3) Hook your CI to Apollo, to notify each commit that is ready in your Docker registry for deployment
-4) Log into Apollo, select the Environment you want to deploy to, the Service you want, and the Version you need.
+4) Log into Apollo, select the Services you want, select the Environments you want to deploy to and the Version you need.
 5) Confirm, wait for a few seconds, and you're done (You can view the logs of the deployment while you are at it, or revert if necessary).
 
 ## How is Apollo different?
