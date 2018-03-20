@@ -32,11 +32,9 @@ The API will always return HTTP status 201, and a response object,
 that will include:
 
 1. A list of successful deployments with:
-- Environment ID and service ID, or group ID (depends if the
-deployment was with deployment group or not).
-- The successful deployment object itself.
+* Environment ID and service ID, or group ID (depends if the deployment was with deployment group or not).
+* The successful deployment object itself.
 
 2.  A list of unsuccessful deployments with:
-- Environment ID and service ID, or group ID (depends if the
-deployment was with deployment group or not).
-- An exception with the failure details.
+* Environment ID and service ID, or group ID (depends if the deployment was with deployment group or not).
+* An exception with the failure details.
