@@ -1,1 +1,42 @@
-Update about new features.
+# d4663b7bbacd118ff0f0c46d4d1cb669ea7974eb
+
+On this release, we give the option to deploy multiple services and
+multiple environments in a single "new deployment" flow.
+
+Some services are meant to be deployed on deployment groups.
+Deployment groups are connected to a single service and a single
+environment, so you can't deploy those services with other services,
+or in multiple environments.
+
+However, the rest of the services (most of them) can now be deployed together!
+Of course, there has to be a common deployable version for all the
+selected services, or else, what will you deploy...?
+
+In order for this amazing feature to happen, we changed this API:
+
+@POST("/deployment")
+public void addDeployment(int environmentId, int serviceId, int
+deployableVersionId, String deploymentMessage, Req req)
+
+To this API:
+
+@POST("/deployment")
+public void addDeployment(String environmentIdsCsv, String
+serviceIdsCsv, int deployableVersionId, String deploymentMessage, Req
+req)
+
+
+The new API will iterate over the environment IDs and service IDs and
+will create a new Apollo deployment for each one.
+The API will always return HTTP status 201, and a response object,
+that will include:
+
+1. A list of successful deployments with:
+- Environment ID and service ID, or group ID (depends if the
+deployment was with deployment group or not).
+- The successful deployment object itself.
+
+2.  A list of unsuccessful deployments with:
+- Environment ID and service ID, or group ID (depends if the
+deployment was with deployment group or not).
+- An exception with the failure details.
