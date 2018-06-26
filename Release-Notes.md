@@ -1,4 +1,4 @@
-**Commit 75c978a1cf6f6cb0b7d6a092085fa454a840ee9f**
+**Commit 75c978a1cf6f6cb0b7d6a092085fa454a840ee9f**  
 Change Apollo history page to work with datatables server-side processing, so that this page will be useful when getting information on larger Apollo deployments with full history.
 
 
