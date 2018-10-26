@@ -54,6 +54,7 @@ curl -X PUT http://localhost:8081/users?_token=$token \
 	"lastName": "example_lastname",
 	"userEmail": "example@email.com",
 	"password": "example_secret",
+        "isEnabled": true,
 	"isAdmin": true
 }'
 ```
