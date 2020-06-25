@@ -1,3 +1,9 @@
+**Commit 1fa79444fe66d6fe6b9ec3f5ad4d27bfeb7b6791**  
+Upgrading k8s client, working utilizing the new Kubernetes API (apps/v1). 
+This change makes new Apollo deployments work only with the new Kubernetes API.
+From here on, Apollo will throw runtime exceptions when new deployments with the old Kubernetes API are attempted.
+For that purpose this commit changes the Apollo topology to be distributed (master and slaves).
+
 **Commit 75c978a1cf6f6cb0b7d6a092085fa454a840ee9f**  
 Change Apollo history page to work with datatables server-side processing, so that this page will be useful when getting information on larger Apollo deployments with full history.
 
