@@ -92,7 +92,8 @@ curl -X POST http://localhost:8081/environment?_token=$token \
 	"kubernetesMaster": "http://example.k8s.cluster.com:8080",
 	"kubernetesNamespace": "default",
 	"kubernetesToken": "$SECRET_TOKEN",
-	"servicePortCoefficient": 0
+	"servicePortCoefficient": 0,
+        "isActive": 1
 }'
 ```
 
