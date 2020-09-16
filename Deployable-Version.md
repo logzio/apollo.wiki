@@ -3,14 +3,14 @@ Deployable Version is Apollo's unit for deployment.
 When creating a deployable version, one should supply a json in this format:
 ```
 {
-  "git_commit_sha": "..",
-  "github_repository_url": "..",
-  "service_id": "."
+  "gitCommitSha": "df821c0ce4dbacef9c5c79ccf0d4b1a59d150568",
+  "githubRepositoryUrl": "https://github.com/logzio/sample-apollo-app",
+  "serviceId": "1"
 }
 ```
-Where the git_commit_sha should be the same as the image it is tagged in (see Image Name Convention page).  
-github_repository_url should be the URL of the base repo (where we can find the commit).  
-And the service_id is an FK to the service table, so we can know which commit is allowed on which service.
+Where the `gitCommitSha` should be the same as the image it is tagged in (see Image Name Convention page).  
+`githubRepositoryUrl` should be the URL of the base repo (where we can find the commit).  
+And the `serviceId` is an FK to the service table, so we can know which commit is allowed on which service.
   
 Apollo will then use its GitHub credentials to get the message, URL, date, committer name and avatar of the respected commit.  
   
